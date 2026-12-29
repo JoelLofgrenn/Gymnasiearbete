@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="FloorPaint"]
+albedo_color = Color(0.31, 0.38, 0.43, 1)
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+material = SubResource("FloorPaint")
+size = Vector3(28, 0.4, 36)
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(28, 0.4, 36)
+
+[sub_resource type="StandardMaterial3D" id="NorthPaint"]
+albedo_color = Color(0.57, 0.65, 0.68, 1)
+
+[sub_resource type="BoxMesh" id="NorthMesh"]
+material = SubResource("NorthPaint")
+size = Vector3(28, 4, 0.5)
+
+[sub_resource type="BoxShape3D" id="NorthShape"]
+size = Vector3(28, 4, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="SouthPaint"]
+albedo_color = Color(0.57, 0.65, 0.68, 1)
+
+[sub_resource type="BoxMesh" id="SouthMesh"]
+material = SubResource("SouthPaint")
+size = Vector3(28, 4, 0.5)
+
+[sub_resource type="BoxShape3D" id="SouthShape"]
+size = Vector3(28, 4, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="WestPaint"]
+albedo_color = Color(0.4, 0.51, 0.57, 1)
+
+[sub_resource type="BoxMesh" id="WestMesh"]
+material = SubResource("WestPaint")
+size = Vector3(0.5, 4, 35)
+
+[sub_resource type="BoxShape3D" id="WestShape"]
+size = Vector3(0.5, 4, 35)
+
+[sub_resource type="StandardMaterial3D" id="EastPaint"]
+albedo_color = Color(0.4, 0.51, 0.57, 1)
+
+[sub_resource type="BoxMesh" id="EastMesh"]
+material = SubResource("EastPaint")
+size = Vector3(0.5, 4, 35)
+
+[sub_resource type="BoxShape3D" id="EastShape"]
+size = Vector3(0.5, 4, 35)
+
+[node name="FortCaldera" type="Node3D"]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -32, 0)
+light_color = Color(1, 0.91, 0.8, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="Solids" type="StaticBody3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Solids"]
+position = Vector3(0, -0.2, 0)
+mesh = SubResource("FloorMesh")
+
+[node name="FloorHit" type="CollisionShape3D" parent="Solids"]
+position = Vector3(0, -0.2, 0)
+shape = SubResource("FloorShape")
+
+[node name="North" type="MeshInstance3D" parent="Solids"]
+position = Vector3(0, 2, -17.75)
+mesh = SubResource("NorthMesh")
+
+[node name="NorthHit" type="CollisionShape3D" parent="Solids"]
+position = Vector3(0, 2, -17.75)
+shape = SubResource("NorthShape")
+
+[node name="South" type="MeshInstance3D" parent="Solids"]
+position = Vector3(0, 2, 17.75)
+mesh = SubResource("SouthMesh")
+
+[node name="SouthHit" type="CollisionShape3D" parent="Solids"]
+position = Vector3(0, 2, 17.75)
+shape = SubResource("SouthShape")
+
+[node name="West" type="MeshInstance3D" parent="Solids"]
+position = Vector3(-13.75, 2, 0)
+mesh = SubResource("WestMesh")
+
+[node name="WestHit" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-13.75, 2, 0)
+shape = SubResource("WestShape")
+
+[node name="East" type="MeshInstance3D" parent="Solids"]
+position = Vector3(13.75, 2, 0)
+mesh = SubResource("EastMesh")
+
+[node name="EastHit" type="CollisionShape3D" parent="Solids"]
+position = Vector3(13.75, 2, 0)
+shape = SubResource("EastShape")

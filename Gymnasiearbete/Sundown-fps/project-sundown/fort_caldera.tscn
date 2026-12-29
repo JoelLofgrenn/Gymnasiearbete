@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dglvphg38xis0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ll70t"]
+albedo_color = Color(0.41587022, 0.4003138, 0.35842842, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_og5da"]
+material = SubResource("StandardMaterial3D_ll70t")
+size = Vector3(28, 0.4, 36)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lguvr"]
+size = Vector3(28, 0.4, 36)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kb6b0"]
+albedo_color = Color(0.41568628, 0.4, 0.35686275, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lguvr"]
+material = SubResource("StandardMaterial3D_kb6b0")
+size = Vector3(28, 4, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4xokr"]
+size = Vector3(28, 4, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7gs7k"]
+size = Vector3(28, 4, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cx1oj"]
+albedo_color = Color(0.41568628, 0.4, 0.35686275, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lgmqm"]
+material = SubResource("StandardMaterial3D_cx1oj")
+size = Vector3(0.5, 4, 35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c4njy"]
+size = Vector3(0.5, 4, 35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kdqy8"]
+size = Vector3(0.5, 4, 35)
+
+[node name="FortCaldera" type="Node3D" unique_id=679797881]
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=468555411]
+
+[node name="Solids" type="StaticBody3D" parent="." unique_id=1680072205]
+
+[node name="Floor" type="MeshInstance3D" parent="Solids" unique_id=1037522650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("BoxMesh_og5da")
+
+[node name="FloorHit" type="CollisionShape3D" parent="Solids/Floor" unique_id=182848241]
+shape = SubResource("BoxShape3D_lguvr")
+
+[node name="North" type="MeshInstance3D" parent="Solids" unique_id=1456189177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -17.75)
+mesh = SubResource("BoxMesh_lguvr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solids/North" unique_id=2019946254]
+shape = SubResource("BoxShape3D_4xokr")
+
+[node name="South" type="MeshInstance3D" parent="Solids" unique_id=1936790639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 17.75)
+mesh = SubResource("BoxMesh_lguvr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solids/South" unique_id=476813094]
+shape = SubResource("BoxShape3D_7gs7k")
+
+[node name="West" type="MeshInstance3D" parent="Solids" unique_id=102925500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.75, 2, 0)
+mesh = SubResource("BoxMesh_lgmqm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solids/West" unique_id=1872910659]
+shape = SubResource("BoxShape3D_c4njy")
+
+[node name="East" type="MeshInstance3D" parent="Solids" unique_id=1080477892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.75, 2, 0)
+mesh = SubResource("BoxMesh_lgmqm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solids/East" unique_id=874879226]
+shape = SubResource("BoxShape3D_kdqy8")

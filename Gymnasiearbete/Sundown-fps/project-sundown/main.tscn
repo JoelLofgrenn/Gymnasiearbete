@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://by213qso6ilg0"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort.tscn" id="1_ig7tw"]
+
+[node name="Sundown" type="Node3D" unique_id=1118517566]
+
+[node name="FortCaldera" parent="." unique_id=810522577 instance=ExtResource("1_ig7tw")]
+
+[node name="Preview" type="Camera3D" parent="." unique_id=2081843136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 16)
